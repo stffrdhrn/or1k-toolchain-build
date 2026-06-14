@@ -35,10 +35,10 @@ docker run -it --rm \
   -e GLIBC_ENABLED=1 \
   -e NEWLIB_ENABLED=1 \
   -e NOLIB_ENABLED=1 \
-  -e GCC_VERSION=15.2.0 \
+  -e GCC_VERSION=16.1.0 \
   -e BINUTILS_VERSION=2.46.0 \
   -e NEWLIB_VERSION=4.6.0.20260123 \
-  -e GDB_VERSION=17.1 \
+  -e GDB_VERSION=17.2 \
   -e GLIBC_VERSION=2.43 \
   -e MUSL_VERSION=1.2.6 \
   -e LINUX_HEADERS_VERSION=6.18.22 \
@@ -103,10 +103,10 @@ builds are enabled.
 
 The source versions of components pulled into the toolchain can be adjusted.
 
- - `GCC_VERSION` - (default `15.2.0`) version downloaded from: https://ftpmirror.gnu.org/gnu/gcc/
+ - `GCC_VERSION` - (default `16.1.0`) version downloaded from: https://ftpmirror.gnu.org/gnu/gcc/
  - `BINUTILS_VERSION` - (default `2.46.0`) version downloaded from: https://ftpmirror.gnu.org/gnu//binutils/
  - `NEWLIB_VERSION` - (default `4.6.0.20260123`) version downloaded from: http://sourceware.org/pub/newlib/
- - `GDB_VERSION` - (default `17.1`) version downloaded from: https://ftpmirror.gnu.org/gnu/gdb/
+ - `GDB_VERSION` - (default `17.2`) version downloaded from: https://ftpmirror.gnu.org/gnu/gdb/
  - `GLIBC_VERSION` - (default `2.43`) version downloaded from: https://ftpmirror.gnu.org/gnu/glibc/
  - `MUSL_VERSION` - (default `1.2.6`) version of musl downloaded from: https://musl.libc.org/
  - `LINUX_HEADERS_VERSION` - (default `6.18.22`) version of linux kernel, used for headers, downloaded from: https://cdn.kernel.org/pub/linux/kernel/

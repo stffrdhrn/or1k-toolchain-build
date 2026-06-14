@@ -144,6 +144,9 @@ run_make_check()
   typeset gcc_dir=$1 ; shift
   typeset tag=$1 ; shift
 
+  # unset QEMU_VERSION, to avoid it being interpreted by qemu-or1k
+  # as --version!
+  unset QEMU_VERSION
   make -C ${gcc_dir} check-gcc
 
   xz -c ${gcc_dir}/gcc/testsuite/gcc/gcc.log > /opt/crosstool/${tag}-gcc-${version}.log.xz
@@ -308,6 +311,12 @@ if [ $MUSL_ENABLED ] ; then
       # During gcc 15.2.0 musl 1.2.6 was not in hashes
       archive_copy musl ${MUSL_VERSION}
 
+      # Add any gcc patches to musl too
+      if [ -d /opt/crossbuild/patches/gcc ]; then
+        mkdir -p patches/gcc-${GCC_VERSION}
+        cp /opt/crossbuild/patches/gcc/*.patch patches/gcc-${GCC_VERSION}/
+      fi
+
       TARGET=or1k-${VENDOR}-linux-musl
       PREFIX=${OUTPUT_DIR}/${TARGET}
 
@@ -336,6 +345,9 @@ EOF
         # Fixup since ld-musl-or1k.so.1 links to /lib/libc.so which doesn't work
         # via qemu-or1k symlink resolution
         pushd ${PREFIX}/lib
+          ln -sf libc.so ld-musl-or1k.so.1
+        popd
+        pushd ${PREFIX}/${TARGET}/lib
           ln -sf libc.so ld-musl-or1k.so.1
         popd
 
