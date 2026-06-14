@@ -7,9 +7,8 @@ usage() {
 }
 
 ## Init Globals ##
-if [[ -f $HOME/.github.api ]] ; then
-  . $HOME/.github.api
-fi
+[ -f $HOME/.toolchain.release.config ] && . $HOME/.toolchain.release.config
+
 [[ -z $github_token ]] && usage
 [[ -z $github_dir ]] && usage
 
